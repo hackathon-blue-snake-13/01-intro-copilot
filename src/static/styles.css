@@ -183,6 +183,21 @@ button:disabled {
   min-width: 110px;
 }
 
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.danger-button {
+  background-color: #a22222;
+}
+
+.danger-button:hover {
+  background-color: #801b1b;
+}
+
 .activity-details {
   max-height: calc(100vh - 32px);
   overflow-y: auto;
@@ -202,6 +217,27 @@ button:disabled {
 .activity-details ul {
   margin: 0 0 16px 20px;
   overflow-wrap: anywhere;
+}
+
+.activity-details li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.activity-details .remove-participant {
+  flex-shrink: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 8px;
+  background: transparent;
+  color: #a22222;
+  font-size: 20px;
+}
+
+.activity-details .remove-participant:hover {
+  background: #ffebee;
 }
 
 .activity-details button {

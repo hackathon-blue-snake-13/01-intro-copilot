@@ -76,6 +76,26 @@
       </div>
     </dialog>
 
+    <dialog
+      id="unregister-dialog"
+      class="modal-dialog"
+      role="alertdialog"
+      aria-labelledby="unregister-dialog-title"
+      aria-describedby="unregister-dialog-message unregister-dialog-reminder"
+    >
+      <div class="dialog-card">
+        <h2 id="unregister-dialog-title">Unregister participant?</h2>
+        <p id="unregister-dialog-message"></p>
+        <p id="unregister-dialog-reminder">
+          If they want to join this activity again, they will need to register again.
+        </p>
+        <div class="dialog-actions">
+          <button type="button" id="unregister-cancel">Cancel</button>
+          <button type="button" id="unregister-confirm" class="danger-button">Unregister</button>
+        </div>
+      </div>
+    </dialog>
+
     <footer>
       <p>&copy; 2023 Mergington High School</p>
     </footer>

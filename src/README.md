@@ -6,6 +6,7 @@ A super simple FastAPI application that allows students to view and sign up for 
 
 - View all available extracurricular activities
 - Open an activity's details to see its current participants
+- Unregister a participant from an activity after confirmation
 - Sign up for activities
 - Browse indoor, outdoor, water, and sky activities
 - See updated availability after a successful signup
@@ -34,6 +35,9 @@ A super simple FastAPI application that allows students to view and sign up for 
 | ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
 | GET    | `/activities`                                                     | Get all activities with their details and current participant count |
 | POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity; returns 409 if the email is already signed up |
+| DELETE | `/activities/{activity_name}/signup?email=student@mergington.edu` | Unregister a participant; returns 404 if the activity or participant is not found |
+
+This exercise app has no authentication; anyone with access can unregister participants.
 
 ## Data Model
 

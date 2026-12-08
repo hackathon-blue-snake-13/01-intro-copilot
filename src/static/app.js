@@ -16,8 +16,28 @@ document.addEventListener("DOMContentLoaded", () => {
   const activityDialogParticipants = document.getElementById("activity-dialog-participants");
   const activityDialogEmpty = document.getElementById("activity-dialog-empty");
   const activityDialogClose = document.getElementById("activity-dialog-close");
+  const unregisterDialog = document.getElementById("unregister-dialog");
+  const unregisterDialogMessage = document.getElementById("unregister-dialog-message");
+  const unregisterCancel = document.getElementById("unregister-cancel");
+  const unregisterConfirm = document.getElementById("unregister-confirm");
   let signupInProgress = false;
+  let removalInProgress = false;
+  let pendingRemoval = null;
   let detailsRequest = 0;
+
+  unregisterCancel.addEventListener("click", () => unregisterDialog.close());
+  unregisterDialog.addEventListener("close", () => {
+    if (!unregisterDialog.open) {
+      pendingRemoval = null;
+    }
+  });
+  unregisterConfirm.addEventListener("click", () => {
+    if (!unregisterDialog.open || !pendingRemoval) return;
+    const { name, email, button } = pendingRemoval;
+    pendingRemoval = null;
+    unregisterDialog.close();
+    return unregisterParticipant(name, email, button);
+  });
 
   activityDialogClose.addEventListener("click", () => activityDialog.close());
   activityDialog.addEventListener("close", () => {
@@ -26,12 +46,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  async function showActivityDetails(name) {
+  async function showActivityDetails(name, message = "") {
     const request = ++detailsRequest;
     activityDialogTitle.textContent = name;
     activityDialogStatus.textContent = "Loading activity details...";
     activityDialogContent.classList.add("hidden");
-    activityDialog.showModal();
+    if (!activityDialog.open) {
+      activityDialog.showModal();
+    }
     activityDialogClose.focus();
 
     try {
@@ -55,16 +77,61 @@ document.addEventListener("DOMContentLoaded", () => {
       activityDialogParticipants.replaceChildren();
       details.participants.forEach((email) => {
         const participant = document.createElement("li");
-        participant.textContent = email;
+        const participantEmail = document.createElement("span");
+        participantEmail.textContent = email;
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "remove-participant";
+        removeButton.textContent = "\u{1F5D1}";
+        removeButton.setAttribute("aria-label", `Unregister ${email} from ${name}`);
+        removeButton.title = `Unregister ${email}`;
+        removeButton.addEventListener("click", () => {
+          if (removalInProgress) return;
+          pendingRemoval = { name, email, button: removeButton };
+          unregisterDialogMessage.textContent = `Unregister ${email} from ${name}?`;
+          unregisterDialog.showModal();
+          unregisterCancel.focus();
+        });
+        participant.append(participantEmail, removeButton);
         activityDialogParticipants.appendChild(participant);
       });
       activityDialogEmpty.classList.toggle("hidden", details.participants.length > 0);
-      activityDialogStatus.textContent = "";
+      activityDialogStatus.textContent = message;
       activityDialogContent.classList.remove("hidden");
     } catch (error) {
       if (request !== detailsRequest || !activityDialog.open) return;
       activityDialogStatus.textContent = "Failed to load activity details. Please try again.";
       console.error("Error fetching activity details:", error);
+    }
+  }
+
+  async function unregisterParticipant(name, email, button) {
+    const request = detailsRequest;
+    removalInProgress = true;
+    button.disabled = true;
+    activityDialogStatus.textContent = "Unregistering participant...";
+    try {
+      const response = await fetch(
+        `/activities/${encodeURIComponent(name)}/signup?email=${encodeURIComponent(email)}`,
+        { method: "DELETE" }
+      );
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.detail || "Failed to unregister participant.");
+      }
+
+      await fetchActivities();
+      if (activityDialog.open && activityDialogTitle.textContent === name) {
+        await showActivityDetails(name, result.message);
+      }
+    } catch (error) {
+      if (request === detailsRequest && activityDialog.open) {
+        activityDialogStatus.textContent = error.message || "Failed to unregister participant.";
+      }
+      console.error("Error unregistering participant:", error);
+    } finally {
+      removalInProgress = false;
+      button.disabled = false;
     }
   }
 
@@ -103,6 +170,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const activities = await response.json();
 
       // Clear loading message
+      const selectedActivity = activitySelect.value;
       activitiesList.innerHTML = "";
       while (activitySelect.options.length > 1) {
         activitySelect.remove(1);
@@ -134,6 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
         option.textContent = name;
         activitySelect.appendChild(option);
       });
+      activitySelect.value = selectedActivity;
     } catch (error) {
       activitiesList.innerHTML = "<p>Failed to load activities. Please try again later.</p>";
       console.error("Error fetching activities:", error);
