@@ -108,6 +108,29 @@ button:hover {
   background-color: #3949ab;
 }
 
+button:disabled {
+  cursor: wait;
+  opacity: 0.8;
+}
+
+.loader {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: white;
+  border-radius: 50%;
+  vertical-align: -2px;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .message {
   margin-top: 20px;
   padding: 10px;

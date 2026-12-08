@@ -35,9 +35,12 @@
               <!-- Activity options will be loaded here -->
             </select>
           </div>
-          <button type="submit">Sign Up</button>
+          <button type="submit">
+            <span id="signup-loader" class="loader hidden" aria-hidden="true"></span>
+            <span id="signup-button-label">Sign Up</span>
+          </button>
         </form>
-        <div id="message" class="hidden"></div>
+        <div id="message" class="hidden" role="alert"></div>
       </section>
     </main>
 
