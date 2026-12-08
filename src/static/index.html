@@ -35,14 +35,46 @@
               <!-- Activity options will be loaded here -->
             </select>
           </div>
-          <button type="submit">
-            <span id="signup-loader" class="loader hidden" aria-hidden="true"></span>
-            <span id="signup-button-label">Sign Up</span>
-          </button>
+          <button type="submit" id="signup-button">Sign Up</button>
         </form>
-        <div id="message" class="hidden" role="alert"></div>
       </section>
     </main>
+
+    <dialog
+      id="signup-dialog"
+      class="modal-dialog"
+      aria-labelledby="signup-dialog-title"
+      aria-describedby="signup-dialog-message"
+    >
+      <div class="dialog-card">
+        <div id="dialog-spinner" class="dialog-spinner" aria-hidden="true"></div>
+        <div id="dialog-status-icon" class="dialog-status-icon hidden" aria-hidden="true"></div>
+        <h2 id="signup-dialog-title">Signing you up...</h2>
+        <p id="signup-dialog-message" aria-live="assertive">Please wait while we process your request.</p>
+        <button type="button" id="signup-dialog-close" class="hidden">Got it</button>
+      </div>
+    </dialog>
+
+    <dialog
+      id="activity-dialog"
+      class="modal-dialog"
+      aria-labelledby="activity-dialog-title"
+    >
+      <div class="dialog-card activity-details">
+        <h2 id="activity-dialog-title"></h2>
+        <p id="activity-dialog-status" role="status"></p>
+        <div id="activity-dialog-content" class="hidden">
+          <p id="activity-dialog-description"></p>
+          <p><strong>Category:</strong> <span id="activity-dialog-category"></span></p>
+          <p><strong>Schedule:</strong> <span id="activity-dialog-schedule"></span></p>
+          <p><strong>Availability:</strong> <span id="activity-dialog-availability"></span></p>
+          <h3>Participants</h3>
+          <ul id="activity-dialog-participants"></ul>
+          <p id="activity-dialog-empty" class="hidden">No participants yet.</p>
+        </div>
+        <button type="button" id="activity-dialog-close">Close</button>
+      </div>
+    </dialog>
 
     <footer>
       <p>&copy; 2023 Mergington High School</p>
