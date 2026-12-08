@@ -77,11 +77,9 @@ activities = {
     }
 }
 
-
 @app.get("/")
 def root():
     return RedirectResponse(url="/static/index.html")
-
 
 @app.get("/activities")
 def get_activities():
