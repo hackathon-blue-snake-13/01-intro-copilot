@@ -55,3 +55,11 @@ The application uses a simple data model with meaningful identifiers:
    - Grade level
 
 All data is stored in memory, which means data will be reset when the server restarts.
+
+## Running backend tests
+
+From the repository root, install the dependencies with `python -m pip install -r requirements.txt`, then run:
+
+```sh
+pytest -q tests/test_app.py
+```
